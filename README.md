@@ -2,7 +2,7 @@
 - This is created using Java
 - When ran, it must give us below output :
 
-----------------------------------------------------
+```----------------------------------------------------
 Floor : 1 has below slots available
 Two Wheelers ** 10
 Four Wheelers **** 4
@@ -22,4 +22,4 @@ Eight Wheelers ******** 4
 Amount to be paid : 30.0
 Amount to be paid : 30.0
 Amount to be paid : 30.0
-Invalid Ticket, check at the counter
+Invalid Ticket, check at the counter ```
