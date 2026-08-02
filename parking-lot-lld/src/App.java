@@ -27,11 +27,11 @@ public class App {
         Vehicle v88 = new Vehicle(SlotType.EIGHT_WHEELER);
         
         Ticket t1 = parkingLotImpl.entry(v88);
-        System.out.println("Vehicle parked at :" + t1.getFloorNumber() +" floor - " + t1.getSlotId()  + " slot, at " + t1.entryTime);
+        System.out.println("Vehicle parked at :" + t1.getFloorNumber() +" floor - " + t1.getSlotId()  + " slot, at " + t1.getEntryTime());
         Ticket t2 = parkingLotImpl.entry(v44);
-        System.out.println("Vehicle parked at :" + t2.getFloorNumber() +" floor - " + t2.getSlotId()  + " slot, at " + t2.entryTime);
+        System.out.println("Vehicle parked at :" + t2.getFloorNumber() +" floor - " + t2.getSlotId()  + " slot, at " + t2.getEntryTime());
         Ticket t3 = parkingLotImpl.entry(v2);
-        System.out.println("Vehicle parked at :" + t3.getFloorNumber() +" floor - " + t3.getSlotId()  + " slot, at " + t3.entryTime);
+        System.out.println("Vehicle parked at :" + t3.getFloorNumber() +" floor - " + t3.getSlotId()  + " slot, at " + t3.getEntryTime());
 
         System.out.println("----------------------------------------------------");
         displayBoardImpl.display();
@@ -45,13 +45,13 @@ public class App {
         }
         double amount2 = parkingLotImpl.exit(t1);
         if(amount2 > -1){
-            System.out.println("Amount to be paid : " + amount1);
+            System.out.println("Amount to be paid : " + amount2);
         }else{
             System.out.println("Invalid Ticket, check at the counter");
         }
         double amount3 = parkingLotImpl.exit(t2);
         if(amount3 > -1){
-            System.out.println("Amount to be paid : " + amount1);
+            System.out.println("Amount to be paid : " + amount3);
         }else{
             System.out.println("Invalid Ticket, check at the counter");
         }

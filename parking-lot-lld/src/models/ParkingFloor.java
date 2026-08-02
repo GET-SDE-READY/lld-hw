@@ -6,19 +6,19 @@ import java.util.List;
 import enums.SlotType;
 
 public class ParkingFloor {
-    public List<ParkingSpace> parkingSpaceList;
-    public boolean isFull;
-    public int FloorNumber;
-    int twoWheelerSpaceCount;
-    int fourWheelerSpaceCount;
-    int eightWheelerSpaceCount;
+    private List<ParkingSpace> parkingSpaceList;
+    private boolean isFull;
+    private int floorNumber;
+    private int twoWheelerSpaceCount;
+    private int fourWheelerSpaceCount;
+    private int eightWheelerSpaceCount;
     
     public ParkingFloor(int twoWheelerSpaceCount, int fourWheelerSpaceCount, int eightWheelerSpaceCount, int floorNumber){
         
         this.twoWheelerSpaceCount = twoWheelerSpaceCount;
         this.fourWheelerSpaceCount = fourWheelerSpaceCount;
         this.eightWheelerSpaceCount = eightWheelerSpaceCount;
-        this.FloorNumber = floorNumber;
+        this.floorNumber = floorNumber;
         parkingSpaceList = new ArrayList<>();
         int slotId = 0;
 
@@ -49,16 +49,13 @@ public class ParkingFloor {
         this.isFull = isFull;
     }
 
-    public void checkIsFull(){
-
-    }
 
     public int getFloorNumber() {
-        return FloorNumber;
+        return floorNumber;
     }
 
     public void setFloorNumber(int floorNumber) {
-        FloorNumber = floorNumber;
+        this.floorNumber = floorNumber;
     }
 
 

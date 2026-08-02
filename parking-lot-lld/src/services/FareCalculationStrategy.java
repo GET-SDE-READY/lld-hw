@@ -2,55 +2,56 @@ package services;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 
-import models.ParkingFloor;
-import models.ParkingSpace;
+import enums.SlotType;
+import interfaces.FareCalculationStrategyInterface;
 import models.Ticket;
 
-public class FareCalculationStrategy {
-    double standard_base_rate = 30;
+public class FareCalculationStrategy implements FareCalculationStrategyInterface{
+    Map<SlotType, Double> rates;
     
     ParkingLotImpl parkingLotImpl;
 
 
     public FareCalculationStrategy(ParkingLotImpl parkingLotImpl){
+        rates = new HashMap<>();
+        rates.put(SlotType.TWO_WHEELER, 10.0);
+        rates.put(SlotType.FOUR_WHEELER, 15.50);
+        rates.put(SlotType.EIGHT_WHEELER, 50.75);
+
         this.parkingLotImpl = parkingLotImpl;
 
     }
-    private boolean isTicketValid(Ticket ticket){
-        for(Ticket t: this.parkingLotImpl.getParkingLot().getTickets()){
-            if(t.getFloorNumber() == ticket.getFloorNumber() && ticket.getSlotId() == ticket.getSlotId()){
-                return true;
-            }
-        }
-        return false;
-    }
 
     public double getFare(Ticket ticket){
-        if(!isTicketValid(ticket)){
-            return -1;
-        }
-        for(ParkingFloor floor : this.parkingLotImpl.getParkingLot().getParkingFloorList()){
-            if(floor.getFloorNumber() == ticket.getFloorNumber()){
-                for(ParkingSpace space: floor.getParkingSpaceList()){
-                    if(space.getSlotId() == ticket.getSlotId()){
-                        this.parkingLotImpl.getParkingLot().getTickets().remove(ticket);
-                        this.parkingLotImpl.getParkingFloorImpl().unPark(space);
-                        break;
-                    }
-                }
-                break;
-            }
-        }
 
         LocalDateTime startTime = ticket.getEntryTime();
         LocalDateTime now = LocalDateTime.now();
         long hours = Duration.between(startTime, now).toHours();
         if(hours == 0){
-            return standard_base_rate;
+            return this.getRates().get(ticket.getVehicle().getVehicleType());
         }
-        return hours*standard_base_rate;
+        return hours*this.getRates().get(ticket.getVehicle().getVehicleType());
         
     }
+
+    public Map<SlotType, Double> getRates() {
+        return rates;
+    }
+
+    public void setRates(Map<SlotType, Double> rates) {
+        this.rates = rates;
+    }
+
+    public ParkingLotImpl getParkingLotImpl() {
+        return parkingLotImpl;
+    }
+
+    public void setParkingLotImpl(ParkingLotImpl parkingLotImpl) {
+        this.parkingLotImpl = parkingLotImpl;
+    }
+    
 
 }

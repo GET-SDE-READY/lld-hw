@@ -12,22 +12,26 @@ public class ParkingLotImpl implements ParkingLotInterface {
     FareCalculationStrategy fareCalculationStrategy;
     ParkingAllocationStrategy parkingAllocationStrategy;
 
-    public ParkingLotImpl( ParkingFloorImpl parkingFloorImpl){
+    public ParkingLotImpl(ParkingFloorImpl parkingFloorImpl){
         this.parkingFloorImpl = parkingFloorImpl;
         this.parkingLot = new ParkingLot(parkingFloorImpl.getParkingFloorList());
-        fareCalculationStrategy = new FareCalculationStrategy(this);
-        parkingAllocationStrategy = new ParkingAllocationStrategy(this);
+        this.fareCalculationStrategy = new FareCalculationStrategy(this);
+        this.parkingAllocationStrategy = new ParkingAllocationStrategy(this);
 
     }
 
     @Override
     public Ticket entry(Vehicle vehicle){
+
         return this.parkingAllocationStrategy.getAvailableSlot(vehicle); 
     }
 
     @Override
     public double exit(Ticket ticket){
-        return this.fareCalculationStrategy.getFare(ticket);
+        if(this.parkingAllocationStrategy.unparkVehicle(ticket)){
+            return this.fareCalculationStrategy.getFare(ticket);
+        }
+        return -1;
     }
 
     @Override

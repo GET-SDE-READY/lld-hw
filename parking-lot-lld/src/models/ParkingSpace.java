@@ -1,12 +1,14 @@
 package models;
 
+import java.util.concurrent.locks.ReentrantLock;
+
 import enums.SlotType;
 
 public class ParkingSpace {
-    public boolean isAvailable;
-    public SlotType slotType;
-    public int slotId;
-
+    private boolean isAvailable;
+    private SlotType slotType;
+    private int slotId;
+    private final ReentrantLock lock = new ReentrantLock();
 
     public ParkingSpace(boolean isAvailable, SlotType slotType, int slotId) {
         this.isAvailable = isAvailable;
@@ -36,6 +38,25 @@ public class ParkingSpace {
 
     public void setSlotId(int slotId) {
         this.slotId = slotId;
+    }
+
+    public boolean tryLock(){
+        lock.lock();
+        try{
+            if(!isAvailable()) return false;
+            this.setAvailable(false);
+            return true;
+        }finally{
+            lock.unlock();
+        }
+    }
+    public void unPark(){
+        lock.lock();
+        try{
+            this.setAvailable(true);
+        }finally{
+            lock.unlock();
+        }
     }
 
     
